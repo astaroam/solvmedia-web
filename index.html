@@ -855,24 +855,28 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
 .reel-cta:hover { background: var(--wine-d); transform: translateY(-2px); }
 .reel-cta:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 
-/* Úvod: náborový banner místo telefonu */
-.stage.career { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 0; padding: clamp(36px, 4vw, 56px); text-align: left; }
-.stage.career::before, .stage.career::after { display: none; }
+/* Úvod: text přes celou šířku, pod ním náborový banner */
+.hero .wrap { grid-template-columns: 1fr; padding-block: 48px 40px; }
+.hero h1 { max-width: 12em; }
+.hero-sub { max-width: 40em; }
+.hero-sub p { max-width: 38em; }
+.career-band { margin: 0 var(--inset); border-radius: var(--r); background: radial-gradient(60% 90% at 85% 10%, color-mix(in srgb, var(--paper) 75%, transparent), transparent 70%), radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--stone) 70%, transparent), transparent 70%), var(--mist); }
+.career-band .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px 72px; align-items: center; padding-block: clamp(44px, 5vw, 72px); }
 .career-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 500 11px/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .career-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
-.career-h { margin: 0 0 16px; font: 700 clamp(2.2rem, 3.6vw, 3.3rem)/1.06 var(--font-head); letter-spacing: -0.04em; color: var(--noir); }
-.career-h .accent { white-space: nowrap; }
-.career-p { margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 30em; }
-.career-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 24px; padding: 0; }
+.career-h { margin: 0 0 16px; font: 700 clamp(2.2rem, 4.4vw, 3.8rem)/1.06 var(--font-head); letter-spacing: -0.04em; color: var(--noir); }
+.career-p { margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 34em; }
+.career-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .career-facts li { padding: 9px 13px; background: color-mix(in srgb, var(--paper) 70%, transparent); border: 1px solid var(--stone); font: 500 10.5px/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--noir); }
-.career-roles { list-style: none; margin: 0 0 28px; padding: 0; width: 100%; border-top: 1px solid var(--stone); }
+.career-roles { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--stone); }
 .career-roles li { border-bottom: 1px solid var(--stone); }
-.career-roles a { display: flex; align-items: center; gap: 14px; padding: 15px 2px; text-decoration: none; color: var(--noir); font: 700 1.1rem/1.25 var(--font-head); letter-spacing: -0.02em; transition: color .2s ease; }
+.career-roles a { display: flex; align-items: center; gap: 14px; padding: 17px 2px; text-decoration: none; color: var(--noir); font: 700 1.15rem/1.25 var(--font-head); letter-spacing: -0.02em; transition: color .2s ease; }
 .career-roles .no { font: italic 500 1.5rem/1 var(--font-serif); color: var(--wine); letter-spacing: 0; min-width: 1.6em; }
 .career-roles .arr { margin-left: auto; color: var(--wine); font-family: var(--font-body); transition: transform .2s ease; }
 .career-roles a:hover { color: var(--wine); }
 .career-roles a:hover .arr { transform: translateX(4px); }
-@media (max-width: 820px) { .stage.career { padding: 32px 22px; } }
+.career-band + * { margin-top: clamp(40px, 5vw, 64px); }
+@media (max-width: 900px) { .career-band .wrap { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -912,11 +916,18 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
         </div>
       </div>
 
-      <div class="stage career">
+    </div>
+  </section>
+
+  <section class="career-band" aria-labelledby="career-h">
+    <div class="wrap">
+      <div class="cb-main">
         <p class="career-eyebrow">Kariéra u nás</p>
-        <h2 class="career-h">Rosteme a hledáme <span class="accent">nové lidi</span></h2>
+        <h2 class="career-h" id="career-h">Rosteme a hledáme <span class="accent">nové lidi</span></h2>
         <p class="career-p">Práce přibývá, a tak rozšiřujeme tým. Hledáme lidi, kteří se chtějí učit a posouvat.</p>
         <ul class="career-facts" aria-label="Co nabízíme"><li>IČO nebo DPP</li><li>Zázemí v kanceláři</li><li>Všechno naučíme</li></ul>
+      </div>
+      <div class="cb-side">
         <ul class="career-roles" aria-label="Volné pozice">
           <li><a href="/kariera#obchodni-zastupce"><span class="no" aria-hidden="true">01</span>Obchodní zástupce<span class="arr" aria-hidden="true">→</span></a></li>
           <li><a href="/kariera#tvurce-obsahu"><span class="no" aria-hidden="true">02</span>Tvůrce obsahu: video a foto<span class="arr" aria-hidden="true">→</span></a></li>
