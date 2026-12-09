@@ -863,7 +863,7 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
 .career-band { margin: 0 var(--inset); border-radius: var(--r); background: radial-gradient(60% 90% at 85% 10%, color-mix(in srgb, var(--paper) 75%, transparent), transparent 70%), radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--stone) 70%, transparent), transparent 70%), var(--mist); }
 .career-band .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px 72px; align-items: center; padding-block: clamp(44px, 5vw, 72px); }
 .career-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 500 11px/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.career-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.career-eyebrow::before { display: none; }
 .career-h { margin: 0 0 16px; font: 700 clamp(2.2rem, 4.4vw, 3.8rem)/1.06 var(--font-head); letter-spacing: -0.04em; color: var(--noir); }
 .career-p { margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 34em; }
 .career-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -877,6 +877,16 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
 .career-roles a:hover .arr { transform: translateX(4px); }
 .career-band + * { margin-top: clamp(40px, 5vw, 64px); }
 @media (max-width: 900px) { .career-band .wrap { grid-template-columns: 1fr; } }
+
+/* Úvod se společnou fotkou týmu bez pozadí */
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; padding-block: 32px 48px; }
+.hero h1 { max-width: 11em; font-size: clamp(3rem, 5.6vw, 5.4rem); }
+.hero-team { margin: 0; justify-self: end; width: 100%; max-width: 620px; }
+.hero-team img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 24px 40px; }
+  .hero-team { justify-self: center; max-width: 480px; }
+}
 </style>
 </head>
 <body>
@@ -908,14 +918,14 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
       <div>
         <h1>Obsah, který nikdo <span class="strike">nepřeskočí</span>.</h1>
         <div class="hero-sub">
-          <p><b>Solv Media je marketingová agentura z Olomouce.</b> Točíme reels, tvoříme příspěvky, navrhujeme weby a spouštíme kampaně pro firmy, které chtějí, aby se o nich vědělo.</p>
+          <p><b>Solv Media je marketingová agentura.</b> Točíme reels, tvoříme příspěvky, navrhujeme weby a spouštíme kampaně pro firmy, které chtějí, aby se o nich vědělo.</p>
           <div class="hero-cta">
             <a class="pill" href="#kontakt">Domluvit hovor <span class="arr" aria-hidden="true">→</span></a>
             <a class="textlink" href="#sluzby">Co děláme</a>
           </div>
         </div>
       </div>
-
+      <figure class="hero-team"><picture><source type="image/webp" srcset="img/tym-600.webp 600w, img/tym-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 620px"><img src="img/tym-1200.png" srcset="img/tym-600.png 600w, img/tym-1200.png 1200w" sizes="(max-width: 900px) 90vw, 620px" alt="Adam a Veronika ze Solv Media" width="1200" height="948" fetchpriority="high" decoding="async"></picture></figure>
     </div>
   </section>
 
