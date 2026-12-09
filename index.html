@@ -863,7 +863,7 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
 .career-band { margin: 0 var(--inset); border-radius: var(--r); background: radial-gradient(60% 90% at 85% 10%, color-mix(in srgb, var(--paper) 75%, transparent), transparent 70%), radial-gradient(60% 80% at 10% 100%, color-mix(in srgb, var(--stone) 70%, transparent), transparent 70%), var(--mist); }
 .career-band .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px 72px; align-items: center; padding-block: clamp(44px, 5vw, 72px); }
 .career-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 500 11px/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.career-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.career-eyebrow::before { display: none; }
 .career-h { margin: 0 0 16px; font: 700 clamp(2.2rem, 4.4vw, 3.8rem)/1.06 var(--font-head); letter-spacing: -0.04em; color: var(--noir); }
 .career-p { margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 34em; }
 .career-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -878,38 +878,15 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
 .career-band + * { margin-top: clamp(40px, 5vw, 64px); }
 @media (max-width: 900px) { .career-band .wrap { grid-template-columns: 1fr; } }
 
-/* Úvod s fotkami týmu a prvky */
-.hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px 56px; align-items: center; padding-block: 40px 56px; }
-.hero h1 { max-width: 9.5em; font-size: clamp(3rem, 6.2vw, 6rem); }
-.hero-art { position: relative; aspect-ratio: 1 / 1.02; width: 100%; max-width: 560px; justify-self: end; }
-.hero-art .ha-ring { position: absolute; inset: 6% 2% 4% 8%; border-radius: 50%; background: radial-gradient(closest-side, var(--mist), color-mix(in srgb, var(--stone) 60%, transparent) 70%, transparent 71%); }
-.hero-art figure { position: absolute; margin: 0; overflow: hidden; border-radius: 18px; background: var(--stone); box-shadow: 0 30px 60px -30px rgba(22,18,18,.45); }
-.hero-art figure img, .hero-art figure video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero-art .ha-adam { left: 0; top: 4%; width: 46%; aspect-ratio: 4/5; transform: rotate(-4deg); animation: haFloat 7s ease-in-out infinite; }
-.hero-art .ha-vero { right: 2%; top: 0; width: 44%; aspect-ratio: 4/5; transform: rotate(3deg); animation: haFloat 8s ease-in-out -2s infinite; }
-.hero-art .ha-reel { left: 31%; bottom: 0; width: 34%; aspect-ratio: 9/16; border-radius: 20px; border: 5px solid var(--noir); transform: rotate(-1deg); z-index: 2; animation: haFloat 6s ease-in-out -1s infinite; }
-
-.hero-art .ha-name { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; background: var(--paper); font: 500 10px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--noir); }
-.hero-art .ha-vero .ha-name { left: auto; right: 10px; }
-.ha-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--stone); font: 500 10.5px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--noir); box-shadow: 0 14px 30px -18px rgba(22,18,18,.5); white-space: nowrap; }
-.ha-rec { left: 4%; bottom: 20%; }
-.ha-rec i { width: 8px; height: 8px; border-radius: 50%; background: #C0392B; animation: haBlink 1.2s steps(2, start) infinite; }
-.ha-ig { right: 0; bottom: 30%; background: var(--wine); border-color: var(--wine); color: var(--paper); }
-.ha-ig { animation: haFloat 6.5s ease-in-out -3s infinite; }
-.ha-like { right: 14%; bottom: 8%; font-family: var(--font-head); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 15px; }
-.ha-like span { color: var(--wine); }
-.ha-badge { position: absolute; z-index: 3; left: 38%; top: -2%; width: 104px; height: 104px; animation: haSpin 22s linear infinite; }
-.ha-badge text { font: 600 9.5px var(--font-body); letter-spacing: .28em; text-transform: uppercase; fill: var(--noir); }
-.ha-badge .tick { fill: var(--taupe); }
-@keyframes haFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-@keyframes haSpin { to { rotate: 360deg; } }
-@keyframes haBlink { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .hero-art *, .ha-chip { animation: none !important; } }
+/* Úvod se společnou fotkou týmu bez pozadí */
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; padding-block: 32px 48px; }
+.hero h1 { max-width: 11em; font-size: clamp(3rem, 5.6vw, 5.4rem); }
+.hero-team { margin: 0; justify-self: end; width: 100%; max-width: 620px; }
+.hero-team img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 24px 40px; }
-  .hero-art { justify-self: center; max-width: 440px; margin-top: 8px; }
+  .hero-team { justify-self: center; max-width: 480px; }
 }
-@media (max-width: 480px) { .ha-chip { padding: 8px 10px; font-size: 9.5px; } .ha-badge { width: 84px; height: 84px; } .ha-like { font-size: 13px; } }
 </style>
 </head>
 <body>
@@ -948,16 +925,7 @@ footer .services-nav { font: 600 1rem/1.4 var(--font-head); }
           </div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="ha-ring"></span>
-        <figure class="ha-adam"><picture><source type="image/webp" srcset="img/adam-2-400.webp 400w, img/adam-2-800.webp 800w" sizes="260px"><img src="img/adam-2-400.jpg" srcset="img/adam-2-400.jpg 400w, img/adam-2-800.jpg 800w" sizes="260px" alt="" width="400" height="500" fetchpriority="high" decoding="async"></picture><span class="ha-name">Adam</span></figure>
-        <figure class="ha-vero"><picture><source type="image/webp" srcset="img/veronika-400.webp 400w, img/veronika-800.webp 800w" sizes="250px"><img src="img/veronika-400.jpg" srcset="img/veronika-400.jpg 400w, img/veronika-800.jpg 800w" sizes="250px" alt="" width="400" height="500" decoding="async"></picture><span class="ha-name">Veronika</span></figure>
-        <figure class="ha-reel"><video src="video/hero-mpl-jupol.mp4" poster="video/hero-mpl-jupol.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
-        <svg class="ha-badge" viewBox="0 0 120 120"><defs><path id="haC" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="58" fill="#F3F1ED" stroke="#C6BEB5"/><text><textPath href="#haC">reels · weby · grafika · kampaně ·</textPath></text><path class="tick" d="M46 61 l10 10 l20 -24" fill="none" stroke="#9C8D7C" stroke-width="7" stroke-linecap="square"/></svg>
-        <span class="ha-chip ha-rec"><i></i>Natáčíme</span>
-        <span class="ha-chip ha-ig">@solv.media</span>
-        <span class="ha-chip ha-like"><span>♥</span> Obsah, co baví</span>
-      </div>
+      <figure class="hero-team"><picture><source type="image/webp" srcset="img/tym-600.webp 600w, img/tym-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 620px"><img src="img/tym-1200.png" srcset="img/tym-600.png 600w, img/tym-1200.png 1200w" sizes="(max-width: 900px) 90vw, 620px" alt="Adam a Veronika ze Solv Media" width="1200" height="948" fetchpriority="high" decoding="async"></picture></figure>
     </div>
   </section>
 
